@@ -1,0 +1,4 @@
+# one package per line
+requests
+httpx
+aiohttp
