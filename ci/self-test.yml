@@ -1,0 +1,17 @@
+name: self-test
+on: [push, pull_request]
+jobs:
+  audit-self:
+    strategy:
+      matrix:
+        python: ["3.8", "3.10", "3.11", "3.12"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: audit the auditor (self-test)
+        run: |
+          python auditor/audit_engine.py auditor /tmp/selftest
+          test -s /tmp/selftest/API_AUDIT.md && echo SELF-TEST-OK
